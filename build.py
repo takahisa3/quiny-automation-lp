@@ -18,20 +18,12 @@ OUT = ROOT / "docs"
 SITE = "https://automation.quiny.co.jp"
 
 MAIL_TO = "info@quiny.co.jp"
-MAIL_SUBJECT = "【自動化相談LP】ご相談"
-MAIL_BODY = """会社名：
-所在地（都道府県・市町村）：
-ご担当者名：
-お電話番号（任意）：
+MAIL_PAGES = {"/": "トップ", "/cases/": "事例", "/guide/": "工程選び", "/flow/": "流れ・費用", "/faq/": "よくある質問"}
+def consultation_link(path):
+    subject = "【自動化相談LP】" + MAIL_PAGES.get(path, "サイト") + "からのご相談"
+    body = "自動化について相談します。\r\n困っている作業：\r\n\r\n会社名・お名前（任意）："
+    return f"mailto:{MAIL_TO}?subject={quote(subject)}&amp;body={quote(body)}"
 
-■自動化したい作業・工程：
-■対象物（材質・大きさ・重さなど）：
-■1日の処理量・作業人数（分かる範囲で）：
-■困っていること：
-
-※動画・写真・図面は、お持ちであれば添付してください（必須ではありません）。
-"""
-MAILTO = f"mailto:{MAIL_TO}?subject={quote(MAIL_SUBJECT)}&body={quote(MAIL_BODY)}"
 
 META_RE = re.compile(r"\A\s*<!--META\s*(\{.*?\})\s*META-->\s*", re.S)
 
@@ -83,7 +75,7 @@ def build():
             OG_TYPE=meta.get("og_type", "website"),
         )
         html = head + render("header.html") + body + render("contact.html") + render("footer.html")
-        html = html.replace("{{MAILTO}}", MAILTO).replace("{{SITE}}", SITE).replace("{{UPDATED}}", meta["updated"])
+        html = html.replace("{{MAILTO}}", consultation_link(path)).replace("{{SITE}}", SITE).replace("{{UPDATED}}", meta["updated"])
         if "{{" in html:
             raise SystemExit(f"未置換のプレースホルダ: {src}")
         dest = OUT / src.relative_to(SRC / "pages")
