@@ -1,0 +1,36 @@
+html{scroll-padding-top:92px}
+.page-hero.net{background:linear-gradient(115deg,#07192b,#153450);padding:22px 0 65px;border-bottom:2px solid #bb9a64}
+.page-hero .label{color:var(--gold);display:flex;justify-content:center;align-items:center;gap:18px;letter-spacing:.26em}
+.page-hero .label:before,.page-hero .label:after{content:"";width:38px;height:1px;background:#af9161}
+.page-hero h1,.case h2,article.doc h2,.faq h2.cat,.read>h2{font:600 clamp(26px,3.6vw,50px)/1.5 var(--serif);letter-spacing:.04em;text-wrap:balance;margin-top:18px}
+.page-hero h1 .sub{font-size:.52em;color:#e2e9ef}
+.page-hero .crumbs,.page-hero .meta,.page-hero p{color:#e1e8ed;text-wrap:balance}
+.case h2{font-size:clamp(22px,2vw,30px);letter-spacing:0}
+.case .ph,.case .gallery img,.ba figure,.four li,.steps li{border-radius:1px;box-shadow:none}
+.case .gallery figcaption{background:#0a223bea;position:static;font-size:13px}
+.case .kicker,.steps li:before{color:#805c2b;letter-spacing:.08em}
+.source,.source a{color:#516376}
+article.doc h2,.faq h2.cat,.read>h2{font-size:clamp(21px,2vw,26px);margin:50px 0 12px;line-height:1.65;letter-spacing:.01em}
+.read>h2:first-child{margin-top:0}
+.faq h2.cat{border-bottom:1px solid #bfa473;padding-bottom:15px}
+article.doc h2:after{background:#ad905e;height:2px}
+.steps{gap:0}.steps li{border:0;border-top:1px solid var(--line);padding-block:28px}
+.steps li:before{top:28px;font:30px Georgia}
+.nav [aria-current]{box-shadow:0 2px #ac874b}
+@media(max-width:1130px){
+.site-header .wrap{flex-wrap:wrap;height:auto;gap:0;justify-content:space-between;padding-top:10px}
+.site-header .nav{display:flex;order:3;width:100%;justify-content:space-between;gap:2px}
+.site-header .nav a{display:flex;min-height:44px;align-items:center;font-size:clamp(10px,3vw,14px)}
+html{scroll-padding-top:112px}
+}
+@media(max-width:700px){
+.site-header .wrap{justify-content:center;padding-inline:3vw}
+.page-hero.net{padding:14px 0 34px}
+.page-hero p:not(.label,.meta){text-align:left;font-size:15px;text-wrap:wrap}
+.page-hero h1{font-size:clamp(22px,6.3vw,32px);letter-spacing:0}
+.page-hero h1 .sub{font-size:14px}
+.faq summary{padding:20px 35px 20px 36px}.faq summary:before,.faq .ans:before{left:0}.faq summary:after{right:8px}.faq .ans{padding:0 4px 22px 36px}
+.steps li{padding:22px 0 22px 42px}.steps li:before{font-size:22px;left:0;top:24px}
+.case .gallery{grid-template-columns:1fr 1fr}.ba figcaption{position:static;text-align:center}
+article.doc{font-size:16px}.case h2{font-size:21px}
+}

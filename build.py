@@ -76,6 +76,8 @@ def build():
         )
         html = head + render("header.html") + body + render("contact.html") + render("footer.html")
         html = html.replace("{{MAILTO}}", consultation_link(path)).replace("{{SITE}}", SITE).replace("{{UPDATED}}", meta["updated"])
+        link = f'href="{path}">'
+        html = html.replace(link, f'href="{path}" aria-current="page">')
         if "{{" in html:
             raise SystemExit(f"未置換のプレースホルダ: {src}")
         dest = OUT / src.relative_to(SRC / "pages")
